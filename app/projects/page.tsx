@@ -8,10 +8,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Projects — Samuel Extehines Heydemans | Video Editing, Animation, Technical Portfolio",
-  description: "Explore Samuel Extehines Heydemans' (Samuel Heydemans, Samuel E. Heydemans) creative and technical portfolio. Video editing (Reels, TikTok, YouTube Shorts), 2D animation, promotional content, web products (Next.js, React, TypeScript), and self-hosted infrastructure (Cloudflare, Docker, Linux). Clients: Legacy ID, The House Works, Ade Govinda, HiFami, Nelly Syara, PT Sanfile Manggala Farma, Proctologyku, Sidegigx, Tebar Pesona.",
+  title: "Samuel Extehines Heydemans — Projects | Video Editing, 2D Animation & Technical Systems",
+  description:
+    "Explore Samuel Extehines Heydemans (Samuel Heydemans / Samuel E Heydemans) video editing, 2D animation, promotional content, web products, and self-hosted technical systems. Based in Jakarta, co-founder of The House Works.",
   path: "/projects",
-  image: "/og-image.png",
 });
 
 export default function ProjectsPage(): ReactNode {
@@ -57,8 +57,8 @@ export default function ProjectsPage(): ReactNode {
           <a
             href="https://www.behance.net/samuelheydemans"
             target="_blank"
-            rel="noopener noreferrer"
-            className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+            rel="me"
+            className="btn btn--prominent btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
           >
             View full profile on Behance
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -66,8 +66,8 @@ export default function ProjectsPage(): ReactNode {
           <a
             href="https://github.com/samwhine"
             target="_blank"
-            rel="noopener noreferrer"
-            className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
+            rel="me"
+            className="btn btn--bordered btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
           >
             Explore GitHub
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>

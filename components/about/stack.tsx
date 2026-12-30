@@ -4,8 +4,6 @@ import { RotateCcw } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { GlassCard } from "@/components/ui/glisse";
-
 type Chip = {
   label: string;
   slug?: string;
@@ -232,19 +230,13 @@ export function Stack(): ReactNode {
         </h3>
       </div>
 
-      <GlassCard variant="regular" className="relative h-40 overflow-hidden sm:h-64" style={{ padding: 0 }}>
+      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-40 overflow-hidden rounded-4xl border sm:h-64">
         <button
           type="button"
           onClick={() => setResetKey((k) => k + 1)}
           aria-label="Reset stack"
-          className="focus-ring absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-xl transition-colors"
-          style={{
-            backgroundColor: "var(--color-lg-background)",
-            border: "1px solid var(--color-lg-border)",
-            color: "var(--color-lg-foreground)",
-            backdropFilter: "var(--blur-lg)",
-            boxShadow: "var(--shadow-lg-sm)",
-          }}>
+          className="focus-ring border-foreground/8 bg-background text-foreground/70 hover:text-foreground absolute top-3 right-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-xl border transition-colors"
+        >
           <RotateCcw
             className="h-4 w-4"
             strokeWidth={2.25}
@@ -281,7 +273,7 @@ export function Stack(): ReactNode {
             </div>
           ))}
         </div>
-      </GlassCard>
+      </div>
     </div>
   );
 }

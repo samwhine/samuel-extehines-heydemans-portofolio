@@ -11,7 +11,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
-import { GlassCard } from "@/components/ui/glisse";
 
 const BEHANCE_PROFILE_URL = "https://www.behance.net/samuelheydemans";
 
@@ -171,7 +170,7 @@ export function Projects({
           </FadeIn>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10">
           {items.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -181,14 +180,8 @@ export function Projects({
           {viewMoreVisible ? (
             <Link
               href="/projects"
-              className="focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-colors"
-              style={{
-                backgroundColor: "var(--color-lg-background)",
-                border: "1px solid var(--color-lg-border)",
-                color: "var(--color-lg-foreground)",
-                backdropFilter: "var(--blur-lg)",
-                boxShadow: "var(--shadow-lg-sm)",
-              }}>
+              className="btn btn--bordered btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
+            >
               View all work
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
@@ -200,14 +193,8 @@ export function Projects({
             href={BEHANCE_PROFILE_URL}
             target="_blank"
             rel="noreferrer"
-            className="focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-opacity"
-            style={{
-              backgroundColor: "var(--color-lg-background)",
-              border: "1px solid var(--color-lg-border)",
-              color: "var(--color-lg-foreground)",
-              backdropFilter: "var(--blur-lg)",
-              boxShadow: "var(--shadow-lg-sm)",
-            }}>
+            className="btn btn--prominent btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
+          >
             View full profile on Behance
             <ArrowRight
               className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
@@ -233,52 +220,50 @@ function ProjectCard({
       delay={Math.min(index * 0.06, 0.3)}
       className="mb-6 break-inside-avoid md:mb-7"
     >
-      <GlassCard variant="regular" hoverable className="flex flex-col gap-4 p-3 sm:p-3.5">
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noreferrer"
-          className="focus-ring flex flex-col gap-4"
+      <a
+        href={project.href}
+        target="_blank"
+        rel="noreferrer"
+        className="glass-panel focus-ring-apple flex cursor-pointer flex-col gap-3 rounded-2xl p-4 outline-none transition-all duration-300 ease-out active:scale-[0.98] sm:p-5"
+      >
+        <header className="flex items-center gap-2 pt-1">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-foreground/5 border border-foreground/6">
+            <Icon className="h-3 w-3 text-foreground" aria-hidden="true" />
+          </span>
+          <span className="text-sm font-medium tracking-tight text-foreground/90">
+            {project.iconLabel}
+          </span>
+        </header>
+
+        <div
+          className="relative w-full overflow-hidden rounded-xl bg-foreground/4"
+          style={{ aspectRatio: 808 / 632 }}
         >
-          <header className="flex items-center gap-2.5 px-1 pt-2">
-            <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
-              <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
-            </span>
-            <span className="text-sm font-medium tracking-tight text-foreground">
-              {project.iconLabel}
-            </span>
-          </header>
-
-          <div
-            className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
-            style={{ aspectRatio: 808 / 632 }}
-          >
-            <div className="project-card__image-inner">
-              <Image
-                src={project.image}
-                alt={project.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
-                className="object-cover"
-                priority={index < 2}
-              />
-            </div>
+          <div className="project-card__image-inner">
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              sizes="(min-width: 1024px) 540px, (min-width: 768px) 45vw, 100vw"
+              className="object-cover"
+              priority={index < 2}
+            />
           </div>
+        </div>
 
-          <div className="flex flex-col gap-2.5 px-1 pb-1">
-            <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
-              {project.title}
-            </h3>
-            <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
-              {project.description}
-            </p>
-          </div>
-
-          <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-            {project.meta}
+        <div className="flex flex-col gap-2 px-1 pb-1">
+          <h3 className="text-[19px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[21px]">
+            {project.title}
+          </h3>
+          <p className="text-[13px] leading-relaxed tracking-tight text-foreground/60 sm:text-[14px]">
+            {project.description}
           </p>
-        </a>
-      </GlassCard>
+        </div>
+
+        <p className="px-1 pb-1 text-[11px] tracking-tight text-foreground/40">
+          {project.meta}
+        </p>
+      </a>
     </FadeIn>
   );
 }

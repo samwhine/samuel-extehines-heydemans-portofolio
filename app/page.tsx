@@ -8,10 +8,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Samuel Extehines Heydemans — Co-founder, The House Works | Creative Technologist & Video Editor",
-  description: "Samuel Extehines Heydemans (Samuel Heydemans, Samuel E. Heydemans) is a co-founder of The House Works, creative technologist, and video editor. Expert in short-form video editing (Reels, TikTok, Shorts), motion graphics, creative direction, and self-hosted infrastructure. Based in Jakarta, Indonesia.",
+  title: "Samuel Extehines Heydemans | Creative Technologist & Video Editor",
+  description:
+    "Samuel Extehines Heydemans (Samuel Heydemans / Samuel E Heydemans) — Creative Technologist and Video Editor based in Jakarta. Co-founder of The House Works, Creative Staff at Legacy ID, Music Director at GMS Kelapa Gading. Short-form video editing, 2D animation, and self-hosted infrastructure.",
   path: "/",
-  image: "/og-image.png",
 });
 
 export default function HomePage(): ReactNode {

@@ -7,7 +7,6 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
-import "glisse/styles.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,20 +49,7 @@ export default function RootLayout({
     "@type": "Person",
     "@id": `${siteConfig.url}/#person`,
     name: "Samuel Extehines Heydemans",
-    alternateName: [
-      "Samuel Heydemans",
-      "Samuel E. Heydemans",
-      "Samuel E Heydemans",
-      "Samuel Extehines",
-      "Samuel Extehines H",
-      "samwhine",
-      "Samuel Video Editor",
-      "Samuel Editor",
-      "Samuel Creative Technologist",
-      "Samuel Cofounder The House Works",
-      "Samuel Mercubuana",
-      "Samuel Mercu Buana",
-    ],
+    alternateName: ["Samuel Heydemans", "Samuel E. Heydemans", "samwhine"],
     url: siteConfig.url,
     jobTitle: "Co-founder, The House Works | Creative Technologist & Video Editor",
     description: siteConfig.description,
@@ -72,79 +58,38 @@ export default function RootLayout({
       "@type": "Organization",
       name: "The House Works",
       url: THE_HOUSE_WORKS_URL,
-      description: "Independent creative production business for video editing, animation, and creative direction",
     },
     affiliation: [
       {
         "@type": "Organization",
         name: "Legacy ID",
-        description: "Music industry creative staff, video editor, YouTube channel manager, self-hosted server administrator",
-        url: "https://legacyid.id",
       },
       {
         "@type": "Organization",
         name: "GMS Kelapa Gading",
-        description: "Music Director & Worship Volunteer",
-      },
-      {
-        "@type": "Organization",
-        name: "Universitas Mercu Buana",
-        description: "Informatics Engineering Student",
       },
     ],
-    knowsAbout: [
-      "Video Editing",
-      "Short-form Video Editing (Reels, TikTok, YouTube Shorts)",
-      "Motion Graphics",
-      "Creative Direction",
-      "After Effects",
-      "Premiere Pro",
-      "CapCut",
-      "DaVinci Resolve",
-      "2D Animation",
-      "Creative Technologist",
-      "Web Development",
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Python",
-      "Self-hosted Infrastructure",
-      "Cloudflare Tunnel",
-      "Docker",
-      "Linux Server Administration",
-      "Music Production",
-      "Ableton Live",
-      "MIDI Remote Scripts",
-      "Music Director",
-      "Worship Leading",
-    ],
-    identifier: [
-      {
-        "@type": "PropertyValue",
-        propertyID: "GitHub username",
-        value: "samwhine",
-        url: "https://github.com/samwhine",
-      },
-      {
-        "@type": "PropertyValue",
-        propertyID: "LinkedIn",
-        value: "samuel-extehines-heydemans",
-        url: "https://www.linkedin.com/in/samuel-extehines-heydemans/",
-      },
-      {
-        "@type": "PropertyValue",
-        propertyID: "Behance",
-        value: "samuelheydemans",
-        url: "https://www.behance.net/samuelheydemans",
-      },
-    ],
+    identifier: {
+      "@type": "PropertyValue",
+      propertyID: "GitHub username",
+      value: "samwhine",
+      url: "https://github.com/samwhine",
+    },
     sameAs: [
       "https://www.behance.net/samuelheydemans",
       "https://www.linkedin.com/in/samuel-extehines-heydemans/",
       "https://www.instagram.com/samuelheydemans",
       "https://github.com/samwhine",
       "https://lynk.id/samuelextehinesheydemans",
-      "https://thehouseworks.vercel.app/",
+    ],
+    knowsAbout: [
+      "video editing",
+      "short-form video",
+      "2d animation",
+      "creative technology",
+      "self-hosted infrastructure",
+      "server administration",
+      "music production",
     ],
   };
   const websiteJsonLd = {
@@ -154,11 +99,8 @@ export default function RootLayout({
     alternateName: [
       "Samuel Heydemans",
       "Samuel E. Heydemans",
-      "Samuel Extehines Heydemans",
       "samwhine",
       "samuelheydemans.my.id",
-      "Samuel Video Editor Portfolio",
-      "Samuel Creative Technologist",
     ],
     url: siteConfig.url,
     description: siteConfig.description,
@@ -172,14 +114,6 @@ export default function RootLayout({
         name: "The House Works",
         url: THE_HOUSE_WORKS_URL,
       },
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url}/projects?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
     },
   };
 

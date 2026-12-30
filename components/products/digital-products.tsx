@@ -1,10 +1,9 @@
 "use client";
 
-import { ShoppingBag, ArrowRight } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { FadeIn } from "@/components/ui/motion-primitives";
-import { GlassCard } from "@/components/ui/glisse";
 
 const DIGITAL_PRODUCTS = [
   {
@@ -47,7 +46,9 @@ export function DigitalProducts(): ReactNode {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {DIGITAL_PRODUCTS.map((product, index) => (
             <FadeIn key={product.previewId} delay={index * 0.07}>
-              <GlassCard variant="regular" hoverable className="flex h-full flex-col gap-4 p-3 sm:p-3.5">
+              <article
+                className="project-card group flex h-full flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 outline-none transition-[transform,box-shadow,border-color] duration-300 active:scale-[0.99] sm:p-3.5"
+              >
                 <div className="project-card__image relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1 ring-foreground/5" style={{ aspectRatio: "9 / 16" }}>
                   <div className="project-card__image-inner">
                     <iframe
@@ -81,19 +82,13 @@ export function DigitalProducts(): ReactNode {
                     href={product.productUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="focus-ring group mt-auto inline-flex self-start cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-opacity"
-                    style={{
-                      backgroundColor: "var(--color-lg-background)",
-                      border: "1px solid var(--color-lg-border)",
-                      color: "var(--color-lg-foreground)",
-                      backdropFilter: "var(--blur-lg)",
-                      boxShadow: "var(--shadow-lg-sm)",
-                    }}>
+                    className="focus-ring group mt-auto inline-flex self-start cursor-pointer items-center gap-2 rounded-xl border border-foreground/8 bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                  >
                     Get the pack
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
                   </a>
                 </div>
-              </GlassCard>
+              </article>
             </FadeIn>
           ))}
         </div>

@@ -83,7 +83,7 @@ export const reducedMotionVariants: Variants = {
 
 export const defaultTransition = {
   duration: 0.3,
-  ease: "var(--ease-out)",
+  ease: [0.4, 0, 0.2, 1] as const,
 };
 
 export const springTransition = {
