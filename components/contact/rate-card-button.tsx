@@ -38,7 +38,7 @@ export function RateCardButton(): ReactNode {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="btn btn--bordered btn-sm focus-ring-apple inline-flex h-11 cursor-pointer items-center justify-center gap-2 px-5"
+        className="border border-foreground/5 focus-ring inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-background px-5 text-sm font-medium text-foreground shadow-md/2 transition-colors hover:bg-foreground/[0.03]"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
@@ -83,7 +83,7 @@ export function RateCardButton(): ReactNode {
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
-                  className="focus-ring-apple inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/55 transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground active:scale-95"
+                  className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-full text-foreground/55 transition-colors hover:bg-foreground/5 hover:text-foreground"
                   aria-label="Close rate card"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />

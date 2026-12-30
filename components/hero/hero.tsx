@@ -14,9 +14,9 @@ const PORTRAIT_HOVER_SRC = "/samuel-extehines-heydemans-portrait-hover.png";
 export function Hero(): ReactNode {
   return (
     <section className="relative w-full">
-      <div className="mx-auto w-full max-w-275 px-6 pt-48 pb-32 sm:px-10 sm:pt-64 sm:pb-40">
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-12">
-          <FadeIn className="flex flex-col gap-5">
+      <div className="mx-auto w-full max-w-275 px-6 pt-44 pb-24 sm:px-10 sm:pt-56 sm:pb-32">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-8">
+          <FadeIn className="flex flex-col gap-4">
             <p className="text-[20px] leading-tight tracking-tight font-medium text-foreground">
               Hey
               <span aria-hidden="true" className="mx-0.5">
@@ -25,19 +25,18 @@ export function Hero(): ReactNode {
               , I&rsquo;m Samuel Extehines Heydemans
             </p>
 
-            <p className="text-[13px] font-semibold uppercase tracking-[0.18em] text-foreground/50">
-              Creative Technologist &amp; Video Editor
+            <p className="text-[13px] font-semibold uppercase tracking-[0.16em] text-foreground/50">
+              Co-founder, The House Works
             </p>
 
-            <h1 className="font-serif text-[3rem] font-medium leading-[1.02] tracking-tight text-foreground md:text-[3.25rem] lg:text-[4rem]">
+            <h1 className="text-[2.75rem] font-medium leading-[1.05] tracking-tight text-foreground md:text-[2.5rem] lg:text-[3.65rem]">
               <span className="block">Creative Technologist</span>
               <span className="block">&amp; Video Editor</span>
             </h1>
 
-            <p className="max-w-[34ch] text-[20px] leading-[1.5] tracking-tight text-foreground/65">
-              Samuel Extehines Heydemans (Samuel Heydemans / Samuel E Heydemans) is a co-founder,
-              video editor, and technical builder working across creative production,
-              web products, and self-hosted systems.
+            <p className="max-w-[34ch] text-[22px] leading-[1.4] tracking-tight text-foreground/65">
+              I&rsquo;m Samuel, a co-founder, video editor, and technical builder working
+              across creative production, web products, and self-hosted systems.
             </p>
 
             <HeroCtas />
@@ -45,8 +44,8 @@ export function Hero(): ReactNode {
           </FadeIn>
 
           <ScaleUnblur className="flex justify-stretch md:justify-end">
-            <div className="glass-panel relative aspect-square w-full md:max-w-105 overflow-hidden rounded-[2rem] p-1.5">
-              <div className="relative h-full w-full overflow-hidden rounded-[1.8rem]">
+            <div className="relative aspect-square w-full md:max-w-105 overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
+              <div className="relative h-full w-full overflow-hidden rounded-[1.6rem]">
                 <PortraitMorph
                   srcA={PORTRAIT_SRC}
                   srcB={PORTRAIT_HOVER_SRC}

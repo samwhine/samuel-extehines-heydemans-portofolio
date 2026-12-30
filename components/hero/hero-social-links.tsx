@@ -8,7 +8,6 @@ type SocialLink = {
   href: string;
   icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   imageSrc?: string;
-  rel?: string;
 };
 
 const LINKS: SocialLink[] = [
@@ -16,19 +15,16 @@ const LINKS: SocialLink[] = [
     label: "Instagram",
     href: "https://www.instagram.com/samuelheydemans",
     icon: Instagram,
-    rel: "me",
   },
   {
     label: "Behance",
     href: "https://www.behance.net/samuelheydemans",
     imageSrc: "/icons/stack/behance.svg",
-    rel: "me",
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/samuel-extehines-heydemans/",
     icon: Linkedin,
-    rel: "me",
   },
 ];
 

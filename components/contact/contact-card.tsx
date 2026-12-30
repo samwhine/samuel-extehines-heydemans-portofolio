@@ -14,7 +14,7 @@ export function ContactCard(): ReactNode {
   return (
     <section className="mx-auto my-12 w-full max-w-275 px-6 sm:my-20 sm:px-10">
       <FadeIn>
-        <div className="glass-panel relative w-full overflow-hidden rounded-[1.8rem] p-1.5">
+        <div className="relative w-full overflow-hidden rounded-4xl border border-foreground/8 bg-background p-1.5 shadow-sm">
           <div className="relative w-full overflow-hidden rounded-[1.6rem]">
             <div
               aria-hidden="true"
@@ -39,7 +39,7 @@ export function ContactCard(): ReactNode {
                 <ContactCardCtas />
               </div>
 
-              <div className="flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border border-foreground/6 bg-background/60 p-6 sm:p-8 backdrop-blur-sm">
+              <div className="border-foreground/8 flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border bg-background p-6 sm:p-8">
                 <div className="flex items-center gap-3 opacity-75">
                   <SocialIcon
                     href="mailto:samuel.heydemanss@gmail.com"
@@ -50,25 +50,21 @@ export function ContactCard(): ReactNode {
                     href="https://www.linkedin.com/in/samuel-extehines-heydemans/"
                     label="LinkedIn"
                     lucideIcon={Linkedin}
-                    rel="me"
                   />
                   <SocialIcon
                     href="https://github.com/samwhine"
                     label="GitHub"
                     lucideIcon={Github}
-                    rel="me"
                   />
                   <SocialIcon
                     href="https://www.instagram.com/samuelheydemans"
                     label="Instagram"
                     lucideIcon={Instagram}
-                    rel="me"
                   />
                   <SocialIcon
                     href="https://www.behance.net/samuelheydemans"
                     label="Behance"
                     imageSrc="/icons/stack/behance.svg"
-                    rel="me"
                   />
                 </div>
                 <div className="flex flex-col items-center gap-1 text-center">
@@ -93,23 +89,21 @@ function SocialIcon({
   label,
   lucideIcon: LucideIcon,
   imageSrc,
-  rel,
 }: {
   href: string;
   label: string;
   lucideIcon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   imageSrc?: string;
-  rel?: string;
 }): ReactNode {
   const isExternal = href.startsWith("http");
   const props = isExternal
-    ? { target: "_blank", rel: rel ?? "noopener noreferrer" }
+    ? { target: "_blank", rel: "noopener noreferrer" }
     : {};
   return (
     <Link
       href={href}
       aria-label={label}
-      className="border-foreground/8 hover:border-foreground/15 focus-ring-apple inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-background/60 backdrop-blur-sm text-foreground/70 transition-colors hover:text-foreground"
+      className="border-foreground/8 hover:border-foreground/15 focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border bg-background text-foreground/70 transition-colors hover:text-foreground"
       {...props}
     >
       {LucideIcon ? (

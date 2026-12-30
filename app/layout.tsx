@@ -82,15 +82,6 @@ export default function RootLayout({
       "https://github.com/samwhine",
       "https://lynk.id/samuelextehinesheydemans",
     ],
-    knowsAbout: [
-      "video editing",
-      "short-form video",
-      "2d animation",
-      "creative technology",
-      "self-hosted infrastructure",
-      "server administration",
-      "music production",
-    ],
   };
   const websiteJsonLd = {
     "@context": "https://schema.org",

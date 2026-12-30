@@ -170,7 +170,7 @@ export function Projects({
           </FadeIn>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-7">
           {items.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
@@ -180,7 +180,7 @@ export function Projects({
           {viewMoreVisible ? (
             <Link
               href="/projects"
-              className="btn btn--bordered btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
+              className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
             >
               View all work
               <ArrowRight
@@ -193,7 +193,7 @@ export function Projects({
             href={BEHANCE_PROFILE_URL}
             target="_blank"
             rel="noreferrer"
-            className="btn btn--prominent btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
+            className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
           >
             View full profile on Behance
             <ArrowRight
@@ -224,19 +224,19 @@ function ProjectCard({
         href={project.href}
         target="_blank"
         rel="noreferrer"
-        className="glass-panel focus-ring-apple flex cursor-pointer flex-col gap-3 rounded-2xl p-4 outline-none transition-all duration-300 ease-out active:scale-[0.98] sm:p-5"
+        className="project-card focus-ring flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 outline-none transition-[transform,box-shadow,border-color] duration-300 active:scale-[0.99] sm:p-3.5"
       >
-        <header className="flex items-center gap-2 pt-1">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-foreground/5 border border-foreground/6">
-            <Icon className="h-3 w-3 text-foreground" aria-hidden="true" />
+        <header className="flex items-center gap-2.5 px-1 pt-2">
+          <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
+            <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
           </span>
-          <span className="text-sm font-medium tracking-tight text-foreground/90">
+          <span className="text-sm font-medium tracking-tight text-foreground">
             {project.iconLabel}
           </span>
         </header>
 
         <div
-          className="relative w-full overflow-hidden rounded-xl bg-foreground/4"
+          className="project-card__image ring-foreground/5 relative w-full overflow-hidden rounded-2xl bg-foreground/5 ring-1"
           style={{ aspectRatio: 808 / 632 }}
         >
           <div className="project-card__image-inner">
@@ -251,16 +251,16 @@ function ProjectCard({
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 px-1 pb-1">
-          <h3 className="text-[19px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[21px]">
+        <div className="flex flex-col gap-2.5 px-1 pb-1">
+          <h3 className="text-[20px] font-medium leading-[1.2] tracking-tight text-foreground sm:text-[22px]">
             {project.title}
           </h3>
-          <p className="text-[13px] leading-relaxed tracking-tight text-foreground/60 sm:text-[14px]">
+          <p className="text-[14px] leading-normal tracking-tight text-foreground/65 sm:text-[15px]">
             {project.description}
           </p>
         </div>
 
-        <p className="px-1 pb-1 text-[11px] tracking-tight text-foreground/40">
+        <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
           {project.meta}
         </p>
       </a>

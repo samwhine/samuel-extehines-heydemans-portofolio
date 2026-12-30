@@ -77,7 +77,7 @@ export function EditBreakdownTeaser(): ReactNode {
               <button
                 type="button"
                 onClick={toggleSound}
-                className="btn btn--bordered btn-sm focus-ring-apple inline-flex items-center gap-2 px-3.5 py-2"
+                className="focus-ring inline-flex items-center gap-2 rounded-xl border border-foreground/10 bg-background px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
                 aria-pressed={!isMuted}
               >
                 {isMuted ? <Volume2 className="h-4 w-4" aria-hidden="true" /> : <VolumeX className="h-4 w-4" aria-hidden="true" />}
@@ -85,7 +85,7 @@ export function EditBreakdownTeaser(): ReactNode {
               </button>
               <Link
                 href="/projects"
-                className="btn btn--prominent btn-sm focus-ring-apple group inline-flex items-center gap-2 px-3.5 py-2"
+                className="focus-ring group inline-flex items-center gap-2 rounded-xl bg-foreground px-3.5 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
               >
                 View all work
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />

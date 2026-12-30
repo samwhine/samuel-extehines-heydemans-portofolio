@@ -8,9 +8,9 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Samuel Extehines Heydemans — Projects | Video Editing, 2D Animation & Technical Systems",
+  title: "Creative & Technical Work",
   description:
-    "Explore Samuel Extehines Heydemans (Samuel Heydemans / Samuel E Heydemans) video editing, 2D animation, promotional content, web products, and self-hosted technical systems. Based in Jakarta, co-founder of The House Works.",
+    "Explore Samuel Heydemans' video editing, animation, promotional content, web products, and self-hosted technical systems.",
   path: "/projects",
 });
 
@@ -57,8 +57,8 @@ export default function ProjectsPage(): ReactNode {
           <a
             href="https://www.behance.net/samuelheydemans"
             target="_blank"
-            rel="me"
-            className="btn btn--prominent btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
+            rel="noopener noreferrer"
+            className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
           >
             View full profile on Behance
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
@@ -66,8 +66,8 @@ export default function ProjectsPage(): ReactNode {
           <a
             href="https://github.com/samwhine"
             target="_blank"
-            rel="me"
-            className="btn btn--bordered btn-sm focus-ring-apple group inline-flex cursor-pointer items-center gap-2 px-5 py-2.5"
+            rel="noopener noreferrer"
+            className="border border-foreground/8 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
           >
             Explore GitHub
             <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
