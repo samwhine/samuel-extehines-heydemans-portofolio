@@ -1,59 +1,57 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { LayoutGroup, motion } from "motion/react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { ContactButton } from "@/components/contact/contact-button";
 import { THE_HOUSE_WORKS_URL } from "@/lib/metadata";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+export function HeroCtas({ className }: { className?: string }): ReactNode {
+  const containerStyle: React.CSSProperties = {
+    transition: "transform 0.55s var(--ease-out), opacity 0.55s var(--ease-out)",
+  };
 
-export function HeroCtas(): ReactNode {
+  const itemStyle: React.CSSProperties = {
+    transition: "transform 0.55s var(--ease-out), opacity 0.55s var(--ease-out)",
+  };
+
+  const linkStyle: React.CSSProperties = {
+    backgroundColor: "var(--color-lg-background)",
+    border: "1px solid var(--color-lg-border)",
+    color: "var(--color-lg-foreground)",
+    backdropFilter: "var(--blur-lg)",
+    boxShadow: "var(--shadow-lg-sm)",
+    transition: "transform 160ms var(--ease-out), background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out)",
+  };
+
   return (
-    <LayoutGroup>
-      <motion.div
-        layout
-        transition={{ layout: { duration: 0.55, ease: EASE } }}
-        className="mt-2 flex flex-wrap items-center gap-3"
-      >
-        <ContactButton />
+    <div style={containerStyle} className={`mt-2 flex flex-wrap items-center gap-3 ${className || ""}`}>
+      <ContactButton />
 
-        <motion.div
-          layout
-          transition={{ layout: { duration: 0.55, ease: EASE } }}
+      <div style={itemStyle}>
+        <Link
+          href="/projects"
+          className="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-colors"
+          style={linkStyle}
         >
-          <Link
-            href="/projects"
-            className="border border-foreground/5 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground shadow-2xl transition-colors hover:bg-foreground/4"
-          >
-            View My Work
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </motion.div>
+          View My Work
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+        </Link>
+      </div>
 
-        <motion.div
-          layout
-          transition={{ layout: { duration: 0.55, ease: EASE } }}
+      <div style={itemStyle}>
+        <a
+          href={THE_HOUSE_WORKS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="focus-ring inline-flex cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-colors"
+          style={linkStyle}
         >
-          <a
-            href={THE_HOUSE_WORKS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border border-foreground/5 focus-ring group inline-flex cursor-pointer items-center gap-2 rounded-xl bg-background px-5 py-2.5 text-sm font-medium text-foreground shadow-2xl transition-colors hover:bg-foreground/4"
-          >
-            The House Works
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </a>
-        </motion.div>
-      </motion.div>
-    </LayoutGroup>
+          The House Works
+          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+        </a>
+      </div>
+    </div>
   );
 }

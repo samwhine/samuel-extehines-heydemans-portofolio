@@ -28,9 +28,9 @@ const LINKS: SocialLink[] = [
   },
 ];
 
-export function HeroSocialLinks(): ReactNode {
+export function HeroSocialLinks({ className }: { className?: string }): ReactNode {
   return (
-    <div className="mt-1 flex flex-wrap items-center gap-4">
+    <div className={`mt-1 flex flex-wrap items-center gap-4 ${className || ""}`}>
       {LINKS.map((link) => {
         const Icon = link.icon;
         return (

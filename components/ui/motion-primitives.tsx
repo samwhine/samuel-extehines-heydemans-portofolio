@@ -3,12 +3,13 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+// Strong ease-out for UI entrances (matches --ease-out CSS token)
+const EASE = [0.23, 1, 0.32, 1] as const;
 
 export function FadeIn({
   children,
   delay = 0,
-  duration = 0.8,
+  duration = 0.25,
   className,
 }: {
   children: ReactNode;
@@ -32,7 +33,7 @@ export function FadeIn({
 export function ScaleUnblur({
   children,
   delay = 0,
-  duration = 1,
+  duration = 0.3,
   className,
 }: {
   children: ReactNode;
@@ -43,7 +44,7 @@ export function ScaleUnblur({
   const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.7, filter: "blur(20px)" }}
+      initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95, filter: "blur(20px)" }}
       animate={prefersReducedMotion ? false : { opacity: 1, scale: 1, filter: "blur(0px)" }}
       transition={{ duration, delay, ease: EASE }}
       style={{ transformOrigin: "center" }}

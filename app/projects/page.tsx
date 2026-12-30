@@ -8,10 +8,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Creative & Technical Work",
-  description:
-    "Explore Samuel Heydemans' video editing, animation, promotional content, web products, and self-hosted technical systems.",
+  title: "Projects — Samuel Extehines Heydemans | Video Editing, Animation, Technical Portfolio",
+  description: "Explore Samuel Extehines Heydemans' (Samuel Heydemans, Samuel E. Heydemans) creative and technical portfolio. Video editing (Reels, TikTok, YouTube Shorts), 2D animation, promotional content, web products (Next.js, React, TypeScript), and self-hosted infrastructure (Cloudflare, Docker, Linux). Clients: Legacy ID, The House Works, Ade Govinda, HiFami, Nelly Syara, PT Sanfile Manggala Farma, Proctologyku, Sidegigx, Tebar Pesona.",
   path: "/projects",
+  image: "/og-image.png",
 });
 
 export default function ProjectsPage(): ReactNode {

@@ -5,10 +5,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = createMetadata({
-  title: "Digital Products Shop",
-  description:
-    "Shop Samuel Extehines Heydemans' ready-to-use CapCut text animation packs for sharper hooks, cleaner pacing, and more expressive short-form edits.",
+  title: "Shop — Samuel Extehines Heydemans | CapCut Text Animation Packs for Video Editors",
+  description: "Shop Samuel Extehines Heydemans' (Samuel Heydemans, Samuel E. Heydemans) ready-to-use CapCut text animation packs for sharper hooks, cleaner pacing, and more expressive short-form edits. Premium Text Animation Pack Vol. 1 (20+ presets) and Basic Text Animation Pack Vol. 1 (17 presets). For Reels, TikTok, YouTube Shorts editors. Available on Lynk.id.",
   path: "/shop",
+  image: "/og-image.png",
 });
 
 export default function ShopPage(): ReactNode {
@@ -31,19 +31,32 @@ export default function ShopPage(): ReactNode {
       <DigitalProducts />
 
       <section className="mx-auto w-full max-w-275 px-6 sm:px-10">
-        <FadeIn className="flex flex-col gap-4 rounded-3xl border border-foreground/10 bg-background/70 p-6 shadow-[0_18px_55px_-28px_rgb(0_0_0/0.38)] backdrop-blur-xl sm:p-8">
-          <p className="text-sm font-medium text-foreground">More products live on Lynk.id</p>
-          <p className="max-w-[52ch] text-sm leading-relaxed text-foreground/60">
-            Browse the current collection and product updates through Samuel&apos;s Lynk.id storefront.
-          </p>
-          <a
-            href="https://lynk.id/samuelextehinesheydemans"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="focus-ring group inline-flex self-start cursor-pointer items-center gap-2 rounded-xl border border-foreground/8 bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-90"
-          >
-            Open Lynk.id shop <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-          </a>
+        <FadeIn>
+          <div className="flex flex-col gap-4 rounded-3xl p-6 sm:p-8" style={{
+            backgroundColor: "var(--color-lg-background)",
+            border: "1px solid var(--color-lg-border)",
+            backdropFilter: "var(--blur-lg)",
+            boxShadow: "var(--shadow-lg-lg)",
+          }}>
+            <p className="text-sm font-medium text-foreground">More products live on Lynk.id</p>
+            <p className="max-w-[52ch] text-sm leading-relaxed text-foreground/60">
+              Browse the current collection and product updates through Samuel&apos;s Lynk.id storefront.
+            </p>
+            <a
+              href="https://lynk.id/samuelextehinesheydemans"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group inline-flex self-start cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-opacity"
+              style={{
+                backgroundColor: "var(--color-lg-background)",
+                border: "1px solid var(--color-lg-border)",
+                color: "var(--color-lg-foreground)",
+                backdropFilter: "var(--blur-lg)",
+                boxShadow: "var(--shadow-lg-sm)",
+              }}>
+              Open Lynk.id shop <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          </div>
         </FadeIn>
       </section>
     </main>
